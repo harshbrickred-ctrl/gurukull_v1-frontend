@@ -1,26 +1,331 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-heading: var(--font-sans);
+  --color-ring: var(--ring);
+  --color-border: var(--border);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Light-first Glassmorphism tokens */
+:root {
+  /* App Shell (light) */
+  --color-void: #F8FAFC; /* page base */
+  --color-abyss: #FFFFFF; /* surfaces */
+  --color-depth: #FFFFFF; /* cards */
+  --color-surface: #FFFFFF; /* elevated */
+
+  /* Primary Brand — Electric Cyan */
+  --color-primary: #06B6D4;
+  --color-primary-dim: #0891B2;
+  --color-primary-glow: #06B6D4;
+  --color-primary-mist: rgba(6, 182, 212, 0.12);
+
+  /* Secondary — Violet */
+  --color-secondary: #7C3AED;
+
+  /* Semantic */
+  --color-success: #10B981;
+  --color-warning: #F59E0B;
+  --color-error: #F43F5E;
+  --color-info: #3B82F6;
+
+  /* Text */
+  --color-text-primary: #0F172A; /* slate-900 */
+  --color-text-secondary: #475569; /* slate-600 */
+  --color-text-muted: #64748B; /* slate-500 */
+
+  /* Borders */
+  --color-border: rgba(15, 23, 42, 0.10);
+  --color-border-strong: rgba(15, 23, 42, 0.16);
+  --color-border-cyan: rgba(6, 182, 212, 0.3);
+
+  /* Tailwind / shadcn base tokens mapped to light theme */
+  --background: var(--color-void);
+  --foreground: var(--color-text-primary);
+  --card: rgba(255, 255, 255, 0.72);
+  --card-foreground: var(--color-text-primary);
+  --popover: rgba(255, 255, 255, 0.85);
+  --popover-foreground: var(--color-text-primary);
+  --primary: var(--color-primary);
+  --primary-foreground: #030712;
+  --secondary: rgba(15, 23, 42, 0.06);
+  --secondary-foreground: var(--color-text-primary);
+  --muted: rgba(15, 23, 42, 0.06);
+  --muted-foreground: var(--color-text-secondary);
+  --accent: rgba(6, 182, 212, 0.10);
+  --accent-foreground: #0F172A;
+  --destructive: #F43F5E;
+  --border: var(--color-border);
+  --input: rgba(15, 23, 42, 0.08);
+  --ring: rgba(6, 182, 212, 0.35);
+
+  --radius: 0.75rem;
+
+  /* Fonts are injected via next/font, just mapped here */
+  --font-sans: var(--font-space-grotesk, system-ui, sans-serif);
+  --font-mono: var(--font-jetbrains-mono, ui-monospace, SFMono-Regular, Menlo, Monaco,
+        Consolas, "Liberation Mono", "Courier New", monospace);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply font-sans;
+  }
+
+  body {
+    @apply min-h-screen text-foreground;
+    background-color: var(--color-void);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* App background (light) */
+.app-background {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 18% 40%, rgba(6, 182, 212, 0.14) 0%, transparent 52%),
+    radial-gradient(ellipse at 85% 25%, rgba(124, 58, 237, 0.12) 0%, transparent 55%),
+    radial-gradient(ellipse at 70% 85%, rgba(6, 182, 212, 0.10) 0%, transparent 55%),
+    linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+  background-attachment: fixed;
+}
+
+/* Glass tiers for light UI */
+.glass-heavy {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-radius: 20px;
+  box-shadow:
+    0 0 0 1px rgba(6, 182, 212, 0.06),
+    0 24px 56px rgba(2, 6, 23, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.glass-medium {
+  background: rgba(255, 255, 255, 0.60);
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  border-radius: 16px;
+  box-shadow:
+    0 10px 32px rgba(2, 6, 23, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* Micro-interactions */
+.animate-in {
+  animation: fadeInUp 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.stagger > * {
+  animation: fadeInUp 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.stagger > *:nth-child(1) { animation-delay: 0ms; }
+.stagger > *:nth-child(2) { animation-delay: 60ms; }
+.stagger > *:nth-child(3) { animation-delay: 120ms; }
+.stagger > *:nth-child(4) { animation-delay: 180ms; }
+.stagger > *:nth-child(5) { animation-delay: 240ms; }
+.stagger > *:nth-child(6) { animation-delay: 300ms; }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Parent “My children” cards — animates inner shell so `surface-lift` transform does not cancel it */
+@keyframes parentStudentCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.parent-student-card-enter {
+  animation: parentStudentCardIn 0.58s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--parent-student-card-delay, 0ms);
+}
+
+.float-slow {
+  animation: floatSlow 8s ease-in-out infinite;
+}
+.float-slower {
+  animation: floatSlow 11s ease-in-out infinite;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Subtle background texture to reduce empty space */
+.bg-grid-faint {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-position: center;
+  mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.1) 65%, transparent 78%);
+}
+
+/* Extra subtle dot texture */
+.bg-dots-faint {
+  background-image: radial-gradient(rgba(15, 23, 42, 0.06) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse at 50% 20%, rgba(0,0,0,0.55) 0%, transparent 70%);
+}
+
+/* Ambient orbs (brand) */
+.ambient-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(48px);
+  opacity: 0.55;
+  will-change: transform;
+}
+.ambient-orb-cyan {
+  left: -5%;
+  top: 18%;
+  width: min(28rem, 42vw);
+  height: min(28rem, 42vw);
+  background: rgba(6, 182, 212, 0.22);
+}
+.ambient-orb-violet {
+  right: -8%;
+  top: 8%;
+  width: min(26rem, 38vw);
+  height: min(26rem, 38vw);
+  background: rgba(124, 58, 237, 0.18);
+}
+.ambient-orb-cyan-sm {
+  right: 18%;
+  bottom: -6%;
+  width: min(22rem, 36vw);
+  height: min(22rem, 36vw);
+  background: rgba(6, 182, 212, 0.14);
+}
+
+.ambient-drift-1 { animation: ambientDrift1 22s ease-in-out infinite; }
+.ambient-drift-2 { animation: ambientDrift2 28s ease-in-out infinite; }
+.ambient-drift-3 { animation: ambientDrift3 18s ease-in-out infinite; }
+
+@keyframes ambientDrift1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(6vw, -3vh) scale(1.05); }
+}
+@keyframes ambientDrift2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-5vw, 4vh) scale(1.08); }
+}
+@keyframes ambientDrift3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-4vw, -5vh) scale(1.03); }
+}
+
+/* Decorative ring (very subtle) */
+.ambient-ring {
+  position: absolute;
+  inset: -40%;
+  margin: auto;
+  width: min(90rem, 160vw);
+  height: min(90rem, 160vw);
+  border-radius: 9999px;
+  border: 1px solid rgba(6, 182, 212, 0.06);
+  opacity: 0.35;
+  animation: ambientRotate 80s linear infinite;
+  pointer-events: none;
+}
+@keyframes ambientRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Card / surface micro-interaction */
+.surface-lift {
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease;
+}
+.surface-lift:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 14px 40px rgba(2, 6, 23, 0.10),
+    0 0 0 1px rgba(6, 182, 212, 0.08);
+}
+
+/* Icon chip pulse (very subtle) */
+.icon-chip-pulse {
+  animation: iconChipPulse 4.5s ease-in-out infinite;
+}
+@keyframes iconChipPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0); }
+  50% { box-shadow: 0 0 0 6px rgba(6, 182, 212, 0.08); }
+}
+
+/* Topbar accent shimmer */
+.topbar-accent-line {
+  position: relative;
+}
+.topbar-accent-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(6, 182, 212, 0.35),
+    rgba(124, 58, 237, 0.25),
+    transparent
+  );
+  background-size: 240% 100%;
+  animation: topbarShimmer 10s linear infinite;
+  opacity: 0.75;
+  pointer-events: none;
+}
+@keyframes topbarShimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-drift-1,
+  .ambient-drift-2,
+  .ambient-drift-3,
+  .ambient-ring,
+  .float-slow,
+  .float-slower,
+  .animate-in,
+  .stagger > *,
+  .parent-student-card-enter,
+  .icon-chip-pulse,
+  .topbar-accent-line::after {
+    animation: none !important;
+  }
+  .surface-lift:hover {
+    transform: none;
+  }
+  .parent-student-card-enter {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
